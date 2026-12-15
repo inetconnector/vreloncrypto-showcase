@@ -1,0 +1,6 @@
+{
+  "policy": "BSI-TR-02102-PQC-2026",
+  "requiredKem": "ML-KEM-768",
+  "requiredSig": "ML-DSA-65",
+  "emitCycloneDxCbom": true
+}
