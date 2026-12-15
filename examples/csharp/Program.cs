@@ -1,19 +1,26 @@
 using System;
-using System.IO;
 using System.Runtime.InteropServices;
 
-// CleanCrypto v1.0.0 — .NET 8 P/Invoke Integration Example
-// Download native library from: https://renderlabels.com/cleancrypto/cleancrypto-sdk-1.0.0.zip
-class Program
+namespace RenderLabels.Examples.CleanCrypto
 {
-    [DllImport("cleancrypto_ffi", CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr cleancrypto_abi_version([MarshalAs(UnmanagedType.LPUTF8Str)] string input);
-
-    static void Main()
+    public static class CleanCryptoNative
     {
-        string samplePath = Path.Combine("samples", "inputs", "cbom_scan_policy.json");
-        Console.WriteLine("CleanCrypto v1.0.0 (.NET 8 Demo)");
-        Console.WriteLine($"Synthetic fixture: {samplePath} (exists={File.Exists(samplePath)})");
-        Console.WriteLine("Docs: https://renderlabels.com/cleancrypto/manual.html");
+        private const string Lib = "cleancrypto_ffi";
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleancrypto_abi_version();
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleancrypto_mlkem768_keygen(byte[] pk, UIntPtr pkLen, byte[] sk, UIntPtr skLen);
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleancrypto_mlkem768_encapsulate(byte[] pk, UIntPtr pkLen, byte[] ct, UIntPtr ctLen, byte[] ss, UIntPtr ssLen);
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleancrypto_mlkem768_decapsulate(byte[] sk, UIntPtr skLen, byte[] ct, UIntPtr ctLen, byte[] ss, UIntPtr ssLen);
+    }
+
+    public class Program
+    {
+        public static void Main()
+        {
+            byte[] pk = new byte[1184], sk = new byte[2400], ct = new byte[1088], ss1 = new byte[32], ss2 = new byte[32];
+            CleanCryptoNative.cleancrypto_mlkem768_keygen(pk, (UIntPtr)pk.Length, sk, (UIntPtr)sk.Length);
+            CleanCryptoNative.cleancrypto_mlkem768_encapsulate(pk, (UIntPtr)pk.Length, ct, (UIntPtr)ct.Length, ss1, (UIntPtr)ss1.Length);
+            CleanCryptoNative.cleancrypto_mlkem768_decapsulate(sk, (UIntPtr)sk.Length, ct, (UIntPtr)ct.Length, ss2, (UIntPtr)ss2.Length);
+            Console.WriteLine($"CleanCrypto .NET ML-KEM-768 match: {Convert.ToHexString(ss1) == Convert.ToHexString(ss2)}");
+        }
     }
 }
