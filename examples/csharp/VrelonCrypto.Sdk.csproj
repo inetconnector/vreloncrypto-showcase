@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>CleanCrypto.Sdk</AssemblyName><RootNamespace>RenderLabels.CleanCrypto</RootNamespace>
+    <AssemblyName>VrelonCrypto.Sdk</AssemblyName><RootNamespace>RenderLabels.VrelonCrypto</RootNamespace>
   </PropertyGroup>
-  <ItemGroup><Compile Include="CleanCryptoSdk.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="VrelonCryptoSdk.cs" /></ItemGroup>
 </Project>

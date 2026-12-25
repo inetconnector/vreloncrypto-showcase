@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" role="img" aria-labelledby="ccBenchTitle">
-  <title id="ccBenchTitle">CleanCrypto 1.0 Native Rust Release Benchmarks (Windows x64, 50 iterations, microseconds)</title>
+  <title id="ccBenchTitle">VrelonCrypto 1.0 Native Rust Release Benchmarks (Windows x64, 50 iterations, microseconds)</title>
   <rect width="820" height="380" rx="12" fill="#0f172a"/>
-  <text x="28" y="36" fill="#f8fafc" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700">CleanCrypto 1.0 — Native Rust Release Benchmarks (Windows x64 · µs, lower is faster)</text>
+  <text x="28" y="36" fill="#f8fafc" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700">VrelonCrypto 1.0 — Native Rust Release Benchmarks (Windows x64 · µs, lower is faster)</text>
   <text x="28" y="56" fill="#94a3b8" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5">Measured 2026-12-13 · 50 iterations per operation · fips203 / fips204 / RustCrypto · OpenSSL 3.5.9 Interop Verified</text>
 
   <!-- Legend -->

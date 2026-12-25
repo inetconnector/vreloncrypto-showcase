@@ -26,14 +26,14 @@ func readCstr(p uintptr) string {
 func main() {
 	dllPath := os.Args[1]
 	dll := syscall.NewLazyDLL(dllPath)
-	verPtr, _, _ := dll.NewProc("cleancrypto_abi_version").Call()
-	h, _, _ := dll.NewProc("cleancrypto_session_new").Call()
+	verPtr, _, _ := dll.NewProc("vreloncrypto_abi_version").Call()
+	h, _, _ := dll.NewProc("vreloncrypto_session_new").Call()
 	events := 0
 	cb := syscall.NewCallback(func(h, ev, payload, ud uintptr) uintptr { events++; return 0 })
-	dll.NewProc("cleancrypto_session_set_event_callback").Call(h, cb, 0)
-	dll.NewProc("cleancrypto_session_set_property").Call(h, cstr("policy_profile"), cstr("REGULATORY_BSI"))
-	dll.NewProc("cleancrypto_session_check_policy").Call(h, cstr("MD5"), cstr("hash"))
-	dll.NewProc("cleancrypto_session_close").Call(h)
+	dll.NewProc("vreloncrypto_session_set_event_callback").Call(h, cb, 0)
+	dll.NewProc("vreloncrypto_session_set_property").Call(h, cstr("policy_profile"), cstr("REGULATORY_BSI"))
+	dll.NewProc("vreloncrypto_session_check_policy").Call(h, cstr("MD5"), cstr("hash"))
+	dll.NewProc("vreloncrypto_session_close").Call(h)
 	if events < 1 { panic("expected >= 1 native event") }
-	fmt.Printf("CleanCrypto Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
+	fmt.Printf("VrelonCrypto Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
 }

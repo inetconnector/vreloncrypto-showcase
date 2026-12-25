@@ -2,19 +2,19 @@
   <strong>🇺🇸 English</strong> · <a href="./README.de.md">🇩🇪 Deutsch</a>
 </p>
 
-# CleanCrypto (`v1.0.0`) — Official Public Showcase
+# VrelonCrypto (`v1.0.0`) — Official Public Showcase
 
 [![RenderLabels Suite](https://img.shields.io/badge/RenderLabels-SDK%20Suite-0f766e)](https://renderlabels.com/products/)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/cleancrypto/)
-[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/cleancrypto/)
-[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/cleancrypto-1.0.0.cdx.json)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/vreloncrypto/)
+[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/vreloncrypto/)
+[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/vreloncrypto-1.0.0.cdx.json)
 [![License](https://img.shields.io/badge/Demo%20Code-MIT-64748b)](./LICENSE)
 
 > **Native Rust Post-Quantum Cryptography (FIPS 203/204/205), PQ/T Hybrids & CycloneDX 1.6 CBOM SDK**
 >
-> 🌐 **Product Page:** https://renderlabels.com/cleancrypto/ · 📖 **Manual:** https://renderlabels.com/cleancrypto/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/cleancrypto/#capabilities
+> 🌐 **Product Page:** https://renderlabels.com/vreloncrypto/ · 📖 **Manual:** https://renderlabels.com/vreloncrypto/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/vreloncrypto/#capabilities
 
-![CleanCrypto Preview](./samples/previews/preview.svg)
+![VrelonCrypto Preview](./samples/previews/preview.svg)
 
 ## Overview & Core Capabilities
 
@@ -27,7 +27,7 @@
 
 - **Supported Platforms:** `win-x64, linux-x64, linux-arm64, macos-x64, macos-arm64`
 - **Language Bindings:** `Rust, C, C++, C#/.NET, Python, Go, Node.js, CLI`
-- **Offline Licensing:** RFC 8032 Ed25519 (`CLEANCRYPTO1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
+- **Offline Licensing:** RFC 8032 Ed25519 (`VRELONCRYPTO1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
 
 ## Industry Use Cases & Enterprise Scenarios
 
@@ -42,11 +42,11 @@
 
 ```bash
 # 1. Clone this showcase repository
-git clone https://github.com/renderlabels/cleancrypto-showcase.git
-cd cleancrypto-showcase
+git clone https://github.com/renderlabels/vreloncrypto-showcase.git
+cd vreloncrypto-showcase
 
 # 2. Download the official multi-architecture SDK archive from renderlabels.com
-#    https://renderlabels.com/cleancrypto/cleancrypto-sdk-1.0.0.zip
+#    https://renderlabels.com/vreloncrypto/vreloncrypto-sdk-1.0.0.zip
 
 # 3. Run the Python quickstart
 python examples/python/quickstart.py
@@ -60,7 +60,7 @@ python examples/scenarios/enterprise_scenario.py
 ```mermaid
 flowchart LR
   In["Synthetic Input<br/>samples/inputs/cbom_scan_policy.json"] --> App["Host Application<br/>Python / C# / Go / Rust / WASM"]
-  App --> ABI["Stable C-ABI / WASM-ABI<br/>CleanCrypto v1.0.0"]
+  App --> ABI["Stable C-ABI / WASM-ABI<br/>VrelonCrypto v1.0.0"]
   ABI --> Out["Deterministic Output<br/>SVG / PDF / JSON / Validation"]
 ```
 
@@ -70,9 +70,9 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 | Workload | Interface | p50 | p95 | Throughput |
 |---|---|---:|---:|---:|
-| ML-KEM-768 KeyGen / Encaps / Decaps | `cleancrypto-cli (release, Win x64)` | 48.4 µs | 67.1 µs | **20,660 ops/s** |
-| X25519MLKEM768 Hybrid KeyGen / Encaps / Decaps | `cleancrypto-cli (release, Win x64)` | 109.0 µs | 115.6 µs | **9,175 ops/s** |
-| ML-DSA-65 KeyGen / Sign / Verify | `cleancrypto-cli (release, Win x64)` | 136.8 µs | 479.1 µs | **7,310 verify/s** |
+| ML-KEM-768 KeyGen / Encaps / Decaps | `vreloncrypto-cli (release, Win x64)` | 48.4 µs | 67.1 µs | **20,660 ops/s** |
+| X25519MLKEM768 Hybrid KeyGen / Encaps / Decaps | `vreloncrypto-cli (release, Win x64)` | 109.0 µs | 115.6 µs | **9,175 ops/s** |
+| ML-DSA-65 KeyGen / Sign / Verify | `vreloncrypto-cli (release, Win x64)` | 136.8 µs | 479.1 µs | **7,310 verify/s** |
 
 ## Standards, Conformance & Scope Boundaries
 
@@ -94,5 +94,5 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 - **Showcase Demo Code in this Repo:** MIT License ([LICENSE](./LICENSE))
 - **Commercial SDK Binaries & 14-Day Trial Key:** https://renderlabels.com/pricing.html
-- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/cleancrypto-1.0.0.cdx.json
+- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/vreloncrypto-1.0.0.cdx.json
 - **Umbrella Suite Hub (All 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase
